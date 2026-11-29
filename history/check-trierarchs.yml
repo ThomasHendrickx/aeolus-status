@@ -1,7 +1,7 @@
 url: https://api.github.com/repos/ThomasHendrickx/aeolus-status/issues?labels=status,check-trierarchs&state=open
-status: up
+status: degraded
 code: 200
-responseTime: 237
-lastUpdated: 2026-11-29T03:29:40.860Z
+responseTime: 381
+lastUpdated: 2026-11-29T12:07:40.583Z
 startTime: 2026-11-18T01:57:37.475Z
 generator: Upptime <https://github.com/upptime/upptime>
