@@ -152,24 +152,28 @@ test('trierarchs: none seen is down; so is a plugin not seen', async () => {
   assert.equal((await evaluate(trierarchs, context(listing(noPlugin)), timing) as { state: string }).state, 'down');
 });
 
-test('trierarchs: crew requests waiting over 15 minutes: some is degraded, every one is down', async () => {
-  const waiting = (name: string, minutes: number): ListedShip => ship({ type: 'agent', kind: 'agent', name, status: 'awaitingCrew', crewRequest: { requestedAt: ago(minutes), assignedTo: null, status: null } });
-  const one = await evaluate(trierarchs, context(listing([...healthy(), waiting('a', 20), ship({ type: 'agent', kind: 'agent', status: 'awaitingCrew', crewRequest: { requestedAt: ago(2), assignedTo: null, status: null } })])), timing);
-  assert.deepEqual(one, { state: 'degraded', detail: '1 of 2 crew requests waiting over 15 minutes' });
-  const all = await evaluate(trierarchs, context(listing([...healthy(), waiting('a', 20), waiting('b', 30)])), timing);
-  assert.equal((all as { state: string }).state, 'down');
+const waitingRequest = (name: string, minutes: number): ListedShip => ship({ type: 'agent', kind: 'agent', name, status: 'awaitingCrew', crewRequest: { requestedAt: ago(minutes), assignedTo: null, status: null, crewedBy: null } });
+const crewedRequest = (name: string, startedMinutesAgo: number): ListedShip => ship({ type: 'agent', kind: 'agent', name, status: 'crewed', crewRequest: { requestedAt: ago(startedMinutesAgo + 1), assignedTo: { id: 'x' }, status: 'running', crewedBy: { id: 'x' }, sessionStartedAt: ago(startedMinutesAgo) } });
+
+test('trierarchs: a request stuck over 15 minutes while others were crewed in the last 15 minutes is degraded', async () => {
+  const outcome = await evaluate(trierarchs, context(listing([...healthy(), waitingRequest('a', 20), crewedRequest('b', 5)])), timing);
+  assert.deepEqual(outcome, { state: 'degraded', detail: '1 of 1 crew requests waiting over 15 minutes' });
 });
 
-test('trierarchs: a single request waiting is every request waiting, so down', async () => {
-  const waiting = ship({ type: 'agent', kind: 'agent', status: 'awaitingCrew', crewRequest: { requestedAt: ago(20), assignedTo: null, status: null, crewedBy: null } });
-  assert.deepEqual(await evaluate(trierarchs, context(listing([...healthy(), waiting])), timing), { state: 'down', detail: '1 crew request waiting over 15 minutes, none taken up' });
+test('trierarchs: requests stuck over 15 minutes with nothing crewed in the last 15 minutes is down', async () => {
+  const outcome = await evaluate(trierarchs, context(listing([...healthy(), waitingRequest('a', 20), waitingRequest('b', 2), crewedRequest('c', 40)])), timing);
+  assert.deepEqual(outcome, { state: 'down', detail: '1 crew request waiting over 15 minutes, none crewed in the last 15 minutes' });
+});
+
+test('trierarchs: a single request stuck with nothing crewed is down', async () => {
+  const outcome = await evaluate(trierarchs, context(listing([...healthy(), waitingRequest('a', 20)])), timing);
+  assert.deepEqual(outcome, { state: 'down', detail: '1 crew request waiting over 15 minutes, none crewed in the last 15 minutes' });
 });
 
 test('trierarchs: a request still uncrewed counts as waiting whatever the ship status says', async () => {
   const uncrewed = ship({ type: 'agent', kind: 'agent', status: 'crewed', crewRequest: { requestedAt: ago(20), assignedTo: { id: 'x' }, status: 'starting', crewedBy: null } });
-  const crewed = ship({ type: 'agent', kind: 'agent', name: 'c', status: 'crewed', crewRequest: { requestedAt: ago(90), assignedTo: { id: 'x' }, status: 'running', crewedBy: { id: 'x' } } });
-  const fresh = ship({ type: 'agent', kind: 'agent', name: 'd', status: 'awaitingCrew', crewRequest: { requestedAt: ago(2), assignedTo: null, status: null, crewedBy: null } });
-  assert.deepEqual(await evaluate(trierarchs, context(listing([...healthy(), uncrewed, crewed, fresh])), timing), { state: 'degraded', detail: '1 of 2 crew requests waiting over 15 minutes' });
+  const fresh = waitingRequest('d', 2);
+  assert.deepEqual(await evaluate(trierarchs, context(listing([...healthy(), uncrewed, crewedRequest('c', 3), fresh])), timing), { state: 'degraded', detail: '1 of 2 crew requests waiting over 15 minutes' });
 });
 
 test('trierarchs: a ship the probe cannot read fails the row instead of reading as unseen', async () => {
