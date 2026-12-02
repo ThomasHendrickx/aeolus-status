@@ -53,7 +53,15 @@ jobs:
         if: steps.done.outputs.cache-hit != 'true' || inputs.accept_probe_terms
       - run: npx playwright install --with-deps chromium
         if: steps.done.outputs.cache-hit != 'true' || inputs.accept_probe_terms
+      # What a run leaves for the next (the console's slow run): the newest of this ref and cadence, saved again after the run.
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        if: steps.done.outputs.cache-hit != 'true' || inputs.accept_probe_terms
+        with:
+          path: .status-memory
+          key: status-memory-${{ github.ref }}-${{ env.CADENCE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: status-memory-${{ github.ref }}-${{ env.CADENCE }}-
       - run: node src/run.ts "$CADENCE"
+        id: checks
         if: steps.done.outputs.cache-hit != 'true' || inputs.accept_probe_terms
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -69,3 +77,8 @@ jobs:
         with:
           path: .status-slot
           key: status-slot-checks-${{ github.ref }}-${{ steps.slot.outputs.key }}
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        if: always() && steps.checks.outcome != 'skipped' && hashFiles('.status-memory/*') != ''
+        with:
+          path: .status-memory
+          key: status-memory-${{ github.ref }}-${{ env.CADENCE }}-${{ github.run_id }}-${{ github.run_attempt }}
