@@ -5,6 +5,7 @@ import { after, before, test } from 'node:test';
 
 import type { Context } from '../context.ts';
 import { evaluate } from '../engine.ts';
+import type { Memory } from '../memory.ts';
 import { inOrder } from '../order.ts';
 import { acceptsProbeTerms, closeSession, signInFresh } from '../session.ts';
 import { NotChecked } from '../types.ts';
@@ -130,8 +131,13 @@ after(() => {
   }
 });
 
-function fresh(over: Record<string, string> = {}): Context {
-  return { env: { ...env, ...over }, fetch, now: () => Date.now() };
+function fresh(over: Record<string, string> = {}, memory?: Memory): Context {
+  return { env: { ...env, ...over }, fetch, now: () => Date.now(), memory };
+}
+/** What one run leaves for the next, held in a map for the test. */
+function memoryOf(): Memory {
+  const held = new Map<string, string>();
+  return { read: (key) => held.get(key), write: (key, value) => { if (value === undefined) held.delete(key); else held.set(key, value); } };
 }
 async function run(check: Parameters<typeof evaluate>[0], context = fresh()): Promise<unknown> {
   try {
@@ -293,12 +299,40 @@ test('console budget measures the first visible ship even when background work c
   assert.deepEqual(await run(consoleOverview), { state: 'up', detail: 'the console loads' });
 });
 
-test('console is degraded when the first ship appears after five seconds', { timeout: 30_000 }, async () => {
+const slowConsole = `<main><script>setTimeout(() => { document.querySelector('main').innerHTML = '${tile}'; }, 5200)</script></main>`;
+const SLOW_ONCE = /^the console took [0-9]+(?:\.[0-9]+)? s to load, one slow run$/;
+
+test('console with the first ship after five seconds on one run only is still up', { timeout: 30_000 }, async () => {
   reset();
-  world.consolePage = `<main><script>setTimeout(() => { document.querySelector('main').innerHTML = '${tile}'; }, 5200)</script></main>`;
-  const result = await run(consoleOverview) as { state: string; detail: string };
+  world.consolePage = slowConsole;
+  const result = await run(consoleOverview, fresh({}, memoryOf())) as { state: string; detail: string };
+  assert.equal(result.state, 'up');
+  assert.match(result.detail, SLOW_ONCE);
+});
+
+test('console is degraded when the first ship appears after five seconds on two runs in a row', { timeout: 60_000 }, async () => {
+  reset();
+  world.consolePage = slowConsole;
+  const memory = memoryOf();
+  assert.equal((await run(consoleOverview, fresh({}, memory)) as { state: string }).state, 'up');
+  const result = await run(consoleOverview, fresh({}, memory)) as { state: string; detail: string };
   assert.equal(result.state, 'degraded');
-  assert.match(result.detail, /^the console took [0-9]+(?:\.[0-9]+)? s to load$/);
+  assert.match(result.detail, /^the console took [0-9]+(?:\.[0-9]+)? s to load, two slow runs in a row$/);
+});
+
+test('a quick or failed console run between two slow ones breaks the row', { timeout: 120_000 }, async () => {
+  reset();
+  const memory = memoryOf();
+  world.consolePage = slowConsole;
+  await run(consoleOverview, fresh({}, memory));
+  world.consolePage = `<main>${tile}</main>`;
+  assert.deepEqual(await run(consoleOverview, fresh({}, memory)), { state: 'up', detail: 'the console loads' });
+  world.consolePage = slowConsole;
+  assert.match((await run(consoleOverview, fresh({}, memory)) as { detail: string }).detail, SLOW_ONCE);
+  world.consolePage = '<main>no ship</main>';
+  assert.equal((await run(consoleOverview, fresh({}, memory)) as { state: string }).state, 'down');
+  world.consolePage = slowConsole;
+  assert.equal((await run(consoleOverview, fresh({}, memory)) as { state: string }).state, 'up');
 });
 
 test('a probe mailbox that answers 429 a few times is waited for, and the sign-in is up', { timeout: 120_000 }, async () => {
