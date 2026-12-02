@@ -14,7 +14,11 @@ function readable(ships: ListedShip[]): void {
   }
 }
 
-/** Trierarch plugin and the computers' trierarchs: each trierarch and the plugin seen within 15 minutes, no crew request waiting over 15 minutes. */
+/**
+ * Trierarch plugin and the computers' trierarchs: each trierarch and the plugin seen within 15 minutes, no crew request waiting over 15 minutes.
+ * A request waiting over 15 minutes is degraded while other requests were crewed in the last 15 minutes, and down only when nothing crews:
+ * a request counts as crewed then when its trierarch's session for it started within 15 minutes.
+ */
 export const trierarchs: Check<Context> = {
   name: 'Trierarch plugin and trierarchs',
   slug: 'check-trierarchs',
@@ -27,14 +31,15 @@ export const trierarchs: Check<Context> = {
     const pluginSeen = ships.some((ship) => ship.type === 'trierarch-plugin' && minutesSince(context, ship.lastSeenAt) <= SEEN_MINUTES);
     const requests = ships.filter((ship) => ship.crewRequest && ship.status !== 'retired' && (ship.status === 'awaitingCrew' || !ship.crewRequest.crewedBy));
     const waiting = requests.filter((ship) => minutesSince(context, ship.crewRequest?.requestedAt) > SEEN_MINUTES).length;
+    const crewedRecently = ships.some((ship) => ship.crewRequest?.crewedBy && minutesSince(context, ship.crewRequest.sessionStartedAt) <= SEEN_MINUTES);
     if (trierarchs.length === 0 || unseen === trierarchs.length) {
       return { state: 'down', detail: `no trierarch seen for ${String(SEEN_MINUTES)} minutes` };
     }
     if (!pluginSeen) {
       return { state: 'down', detail: `the trierarch plugin not seen for ${String(SEEN_MINUTES)} minutes` };
     }
-    if (waiting > 0 && waiting === requests.length) {
-      return { state: 'down', detail: `${String(waiting)} crew request${waiting === 1 ? '' : 's'} waiting over ${String(SEEN_MINUTES)} minutes, none taken up` };
+    if (waiting > 0 && !crewedRecently) {
+      return { state: 'down', detail: `${String(waiting)} crew request${waiting === 1 ? '' : 's'} waiting over ${String(SEEN_MINUTES)} minutes, none crewed in the last ${String(SEEN_MINUTES)} minutes` };
     }
     const parts: string[] = [];
     if (unseen > 0) {
