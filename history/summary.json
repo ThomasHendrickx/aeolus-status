@@ -172,11 +172,11 @@
     "icon": "https://icons.duckduckgo.com/ip3/api.github.com.ico",
     "slug": "check-trierarchs",
     "status": "up",
-    "uptime": "95.51%",
+    "uptime": "95.52%",
     "uptimeDay": "79.23%",
     "uptimeWeek": "90.49%",
-    "uptimeMonth": "95.51%",
-    "uptimeYear": "95.51%",
+    "uptimeMonth": "95.52%",
+    "uptimeYear": "95.52%",
     "time": 299,
     "timeDay": 408,
     "timeWeek": 323,
@@ -310,11 +310,11 @@
     "icon": "https://icons.duckduckgo.com/ip3/api.github.com.ico",
     "slug": "check-console",
     "status": "up",
-    "uptime": "93.35%",
-    "uptimeDay": "74.65%",
-    "uptimeWeek": "93.60%",
-    "uptimeMonth": "93.35%",
-    "uptimeYear": "93.35%",
+    "uptime": "93.33%",
+    "uptimeDay": "74.30%",
+    "uptimeWeek": "93.55%",
+    "uptimeMonth": "93.33%",
+    "uptimeYear": "93.33%",
     "time": 304,
     "timeDay": 443,
     "timeWeek": 338,
@@ -331,7 +331,7 @@
       "2026-11-27": 60,
       "2026-11-29": 155,
       "2026-11-30": 22,
-      "2026-12-02": 365
+      "2026-12-02": 370
     }
   },
   {
@@ -340,11 +340,11 @@
     "icon": "https://icons.duckduckgo.com/ip3/api.github.com.ico",
     "slug": "check-bridge",
     "status": "up",
-    "uptime": "95.63%",
-    "uptimeDay": "100.00%",
+    "uptime": "95.62%",
+    "uptimeDay": "99.64%",
     "uptimeWeek": "96.50%",
-    "uptimeMonth": "95.63%",
-    "uptimeYear": "95.63%",
+    "uptimeMonth": "95.62%",
+    "uptimeYear": "95.62%",
     "time": 303,
     "timeDay": 348,
     "timeWeek": 308,
@@ -360,7 +360,8 @@
       "2026-11-26": 58,
       "2026-11-27": 120,
       "2026-11-29": 95,
-      "2026-12-01": 60
+      "2026-12-01": 60,
+      "2026-12-02": 5
     }
   },
   {
