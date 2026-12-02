@@ -81,13 +81,47 @@ export const accountSignIn: Check<Context> = {
   },
 };
 
-/** Console: the signed-in member opens the fleet overview directly. */
+const CONSOLE = 'check-console';
+const SLOW = 'slow';
+const NOT_SLOW = 'not slow';
+
+/** Whether the run before was slow, read on a run's first try: a retry within the same run must not read what its own first try wrote. */
+const slowBefore = new WeakMap<Context, boolean>();
+
+/**
+ * Console: the signed-in member opens the fleet overview directly. Over the 5 second budget is degraded only on two runs in a row:
+ * a slow run is remembered for the next, and any other outcome (quick, or failed) breaks the row. A run not checked leaves the memory as it was.
+ */
 export const consoleOverview: Check<Context> = {
   name: 'Console: signed-in overview',
-  slug: 'check-console',
+  slug: CONSOLE,
   cadence: 'fifteen',
   session: 'uses',
-  run: (context, signal) => inSession(context, signal, async (page) => {
+  async run(context, signal) {
+    if (!slowBefore.has(context)) slowBefore.set(context, context.memory?.read(CONSOLE) === SLOW);
+    const wasSlow = slowBefore.get(context) === true;
+    let took: number;
+    try {
+      took = await overviewTook(context, signal);
+    } catch (error) {
+      if (!(error instanceof NotChecked)) context.memory?.write(CONSOLE, NOT_SLOW);
+      throw error;
+    }
+    if (took <= PAGE_BUDGET_MS) {
+      context.memory?.write(CONSOLE, NOT_SLOW);
+      return verdict(took, 'the console');
+    }
+    context.memory?.write(CONSOLE, SLOW);
+    const seconds = String(Math.round(took / 100) / 10);
+    return wasSlow
+      ? { state: 'degraded', detail: `the console took ${seconds} s to load, two slow runs in a row` }
+      : { state: 'up', detail: `the console took ${seconds} s to load, one slow run` };
+  },
+};
+
+/** How long the signed-in fleet overview took to show its first ship. */
+function overviewTook(context: Context, signal: AbortSignal): Promise<number> {
+  return inSession(context, signal, async (page) => {
     let shipTiming: Promise<number | undefined> = Promise.resolve(undefined);
     await openSigned(page, urlOf(context, 'console'), (timing) => { shipTiming = timing; });
     const current = new URL(page.url());
@@ -105,9 +139,9 @@ export const consoleOverview: Check<Context> = {
     await shipsShown(page);
     const took = await shipTiming;
     if (took === undefined) throw new Failure('the page shows no ship');
-    return verdict(took, 'the console');
-  }),
-};
+    return took;
+  });
+}
 
 /** Gateway and Bridge, 2: signed in, Bridge's first page loads without an error. */
 export const bridge: Check<Context> = {

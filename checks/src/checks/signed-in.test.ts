@@ -137,7 +137,7 @@ function fresh(over: Record<string, string> = {}, memory?: Memory): Context {
 /** What one run leaves for the next, held in a map for the test. */
 function memoryOf(): Memory {
   const held = new Map<string, string>();
-  return { read: (key) => held.get(key), write: (key, value) => { if (value === undefined) held.delete(key); else held.set(key, value); } };
+  return { read: (key) => held.get(key), write: (key, value) => { held.set(key, value); } };
 }
 async function run(check: Parameters<typeof evaluate>[0], context = fresh()): Promise<unknown> {
   try {

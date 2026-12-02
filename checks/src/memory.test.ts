@@ -6,14 +6,14 @@ import { test } from 'node:test';
 
 import { fileMemory } from './memory.ts';
 
-test('file memory keeps a value for the next run and forgets it when cleared', () => {
+test('file memory keeps a value for the next run, the newest written', () => {
   const dir = mkdtempSync(join(tmpdir(), 'status-memory-'));
   try {
     assert.equal(fileMemory(dir).read('check-console'), undefined);
     fileMemory(dir).write('check-console', 'slow');
     assert.equal(fileMemory(dir).read('check-console'), 'slow');
-    fileMemory(dir).write('check-console', undefined);
-    assert.equal(fileMemory(dir).read('check-console'), undefined);
+    fileMemory(dir).write('check-console', 'not slow');
+    assert.equal(fileMemory(dir).read('check-console'), 'not slow');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
