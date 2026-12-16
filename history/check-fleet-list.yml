@@ -1,7 +1,7 @@
 url: https://api.github.com/repos/ThomasHendrickx/aeolus-status/issues?labels=status,check-fleet-list&state=open
 status: up
 code: 200
-responseTime: 327
-lastUpdated: 2026-12-15T16:24:49.752Z
+responseTime: 538
+lastUpdated: 2026-12-16T10:05:21.784Z
 startTime: 2026-11-18T01:57:36.277Z
 generator: Upptime <https://github.com/upptime/upptime>
