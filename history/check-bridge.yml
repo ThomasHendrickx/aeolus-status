@@ -1,7 +1,7 @@
 url: https://api.github.com/repos/ThomasHendrickx/aeolus-status/issues?labels=status,check-bridge&state=open
 status: up
 code: 200
-responseTime: 396
-lastUpdated: 2026-12-16T10:05:28.279Z
+responseTime: 320
+lastUpdated: 2026-12-17T03:01:17.186Z
 startTime: 2026-11-18T01:57:53.994Z
 generator: Upptime <https://github.com/upptime/upptime>
