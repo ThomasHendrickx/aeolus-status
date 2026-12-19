@@ -1,7 +1,7 @@
 url: https://api.github.com/repos/ThomasHendrickx/aeolus-status/issues?labels=status,check-fleet-round-trip&state=open
 status: up
 code: 200
-responseTime: 270
-lastUpdated: 2026-12-18T01:56:54.122Z
+responseTime: 277
+lastUpdated: 2026-12-19T01:54:17.978Z
 startTime: 2026-11-18T01:57:37.042Z
 generator: Upptime <https://github.com/upptime/upptime>
