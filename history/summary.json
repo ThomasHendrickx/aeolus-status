@@ -324,12 +324,12 @@
     "uptime": "96.56%",
     "uptimeDay": "91.70%",
     "uptimeWeek": "98.81%",
-    "uptimeMonth": "96.40%",
+    "uptimeMonth": "96.44%",
     "uptimeYear": "96.56%",
     "time": 303,
     "timeDay": 337,
     "timeWeek": 337,
-    "timeMonth": 308,
+    "timeMonth": 306,
     "timeYear": 303,
     "dailyMinutesDown": {
       "2026-11-20": 120,
@@ -352,17 +352,17 @@
     "url": "https://api.github.com/repos/ThomasHendrickx/aeolus-status/issues?labels=status,check-bridge&state=open",
     "icon": "https://icons.duckduckgo.com/ip3/api.github.com.ico",
     "slug": "check-bridge",
-    "status": "degraded",
-    "uptime": "95.75%",
-    "uptimeDay": "92.23%",
-    "uptimeWeek": "97.70%",
+    "status": "up",
+    "uptime": "95.71%",
+    "uptimeDay": "90.85%",
+    "uptimeWeek": "97.51%",
     "uptimeMonth": "95.53%",
-    "uptimeYear": "95.75%",
-    "time": 320,
-    "timeDay": 377,
-    "timeWeek": 367,
-    "timeMonth": 324,
-    "timeYear": 320,
+    "uptimeYear": "95.71%",
+    "time": 319,
+    "timeDay": 355,
+    "timeWeek": 360,
+    "timeMonth": 323,
+    "timeYear": 319,
     "dailyMinutesDown": {
       "2026-11-20": 120,
       "2026-11-21": 60,
@@ -383,7 +383,7 @@
       "2026-12-09": 120,
       "2026-12-13": 120,
       "2026-12-14": 60,
-      "2026-12-20": 112
+      "2026-12-20": 132
     }
   },
   {
@@ -392,13 +392,13 @@
     "icon": "https://icons.duckduckgo.com/ip3/api.github.com.ico",
     "slug": "check-app",
     "status": "down",
-    "uptime": "95.04%",
-    "uptimeDay": "77.49%",
-    "uptimeWeek": "79.42%",
-    "uptimeMonth": "94.83%",
-    "uptimeYear": "95.04%",
+    "uptime": "94.92%",
+    "uptimeDay": "74.82%",
+    "uptimeWeek": "78.83%",
+    "uptimeMonth": "94.69%",
+    "uptimeYear": "94.92%",
     "time": 333,
-    "timeDay": 358,
+    "timeDay": 370,
     "timeWeek": 368,
     "timeMonth": 337,
     "timeYear": 333,
@@ -413,7 +413,7 @@
       "2026-12-17": 563,
       "2026-12-18": 485,
       "2026-12-19": 664,
-      "2026-12-20": 243
+      "2026-12-20": 303
     }
   }
 ]
