@@ -130,20 +130,21 @@
     "url": "https://api.github.com/repos/ThomasHendrickx/aeolus-status/issues?labels=status,check-fleet-list&state=open",
     "icon": "https://icons.duckduckgo.com/ip3/api.github.com.ico",
     "slug": "check-fleet-list",
-    "status": "up",
-    "uptime": "99.80%",
-    "uptimeDay": "97.56%",
-    "uptimeWeek": "99.65%",
-    "uptimeMonth": "99.78%",
-    "uptimeYear": "99.80%",
-    "time": 294,
-    "timeDay": 370,
-    "timeWeek": 362,
-    "timeMonth": 299,
-    "timeYear": 294,
+    "status": "degraded",
+    "uptime": "99.69%",
+    "uptimeDay": "94.05%",
+    "uptimeWeek": "99.15%",
+    "uptimeMonth": "99.67%",
+    "uptimeYear": "99.69%",
+    "time": 298,
+    "timeDay": 388,
+    "timeWeek": 370,
+    "timeMonth": 304,
+    "timeYear": 298,
     "dailyMinutesDown": {
       "2026-12-08": 60,
-      "2026-12-19": 35
+      "2026-12-19": 35,
+      "2026-12-20": 50
     }
   },
   {
@@ -151,17 +152,17 @@
     "url": "https://api.github.com/repos/ThomasHendrickx/aeolus-status/issues?labels=status,check-fleet-round-trip&state=open",
     "icon": "https://icons.duckduckgo.com/ip3/api.github.com.ico",
     "slug": "check-fleet-round-trip",
-    "status": "up",
-    "uptime": "99.06%",
-    "uptimeDay": "91.06%",
-    "uptimeWeek": "98.72%",
-    "uptimeMonth": "99.42%",
-    "uptimeYear": "99.06%",
-    "time": 316,
-    "timeDay": 356,
-    "timeWeek": 358,
-    "timeMonth": 307,
-    "timeYear": 316,
+    "status": "degraded",
+    "uptime": "98.96%",
+    "uptimeDay": "87.55%",
+    "uptimeWeek": "98.22%",
+    "uptimeMonth": "99.31%",
+    "uptimeYear": "98.96%",
+    "time": 319,
+    "timeDay": 378,
+    "timeWeek": 371,
+    "timeMonth": 313,
+    "timeYear": 319,
     "dailyMinutesDown": {
       "2026-11-18": 94,
       "2026-11-19": 97,
@@ -169,7 +170,7 @@
       "2026-11-28": 60,
       "2026-12-08": 60,
       "2026-12-19": 35,
-      "2026-12-20": 93
+      "2026-12-20": 143
     }
   },
   {
@@ -329,7 +330,7 @@
     "time": 303,
     "timeDay": 337,
     "timeWeek": 337,
-    "timeMonth": 304,
+    "timeMonth": 306,
     "timeYear": 303,
     "dailyMinutesDown": {
       "2026-11-20": 120,
@@ -353,15 +354,15 @@
     "icon": "https://icons.duckduckgo.com/ip3/api.github.com.ico",
     "slug": "check-bridge",
     "status": "up",
-    "uptime": "95.72%",
-    "uptimeDay": "90.85%",
-    "uptimeWeek": "97.82%",
-    "uptimeMonth": "95.67%",
-    "uptimeYear": "95.72%",
+    "uptime": "95.71%",
+    "uptimeDay": "90.12%",
+    "uptimeWeek": "98.00%",
+    "uptimeMonth": "95.64%",
+    "uptimeYear": "95.71%",
     "time": 319,
     "timeDay": 355,
-    "timeWeek": 360,
-    "timeMonth": 322,
+    "timeWeek": 352,
+    "timeMonth": 323,
     "timeYear": 319,
     "dailyMinutesDown": {
       "2026-11-20": 120,
@@ -383,7 +384,7 @@
       "2026-12-09": 120,
       "2026-12-13": 120,
       "2026-12-14": 60,
-      "2026-12-20": 132
+      "2026-12-20": 143
     }
   },
   {
@@ -391,17 +392,17 @@
     "url": "https://api.github.com/repos/ThomasHendrickx/aeolus-status/issues?labels=status,check-app&state=open",
     "icon": "https://icons.duckduckgo.com/ip3/api.github.com.ico",
     "slug": "check-app",
-    "status": "up",
-    "uptime": "94.76%",
-    "uptimeDay": "73.32%",
-    "uptimeWeek": "78.03%",
-    "uptimeMonth": "94.51%",
-    "uptimeYear": "94.76%",
-    "time": 332,
-    "timeDay": 345,
-    "timeWeek": 367,
-    "timeMonth": 337,
-    "timeYear": 332,
+    "status": "down",
+    "uptime": "94.66%",
+    "uptimeDay": "69.89%",
+    "uptimeWeek": "77.54%",
+    "uptimeMonth": "94.39%",
+    "uptimeYear": "94.66%",
+    "time": 335,
+    "timeDay": 378,
+    "timeWeek": 370,
+    "timeMonth": 339,
+    "timeYear": 335,
     "dailyMinutesDown": {
       "2026-11-18": 4,
       "2026-11-19": 60,
@@ -413,7 +414,7 @@
       "2026-12-17": 563,
       "2026-12-18": 485,
       "2026-12-19": 664,
-      "2026-12-20": 384
+      "2026-12-20": 433
     }
   }
 ]
