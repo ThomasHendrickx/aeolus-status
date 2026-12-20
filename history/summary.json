@@ -180,7 +180,7 @@
     "status": "up",
     "uptime": "96.43%",
     "uptimeDay": "100.00%",
-    "uptimeWeek": "99.90%",
+    "uptimeWeek": "100.00%",
     "uptimeMonth": "96.18%",
     "uptimeYear": "96.43%",
     "time": 312,
@@ -391,17 +391,17 @@
     "url": "https://api.github.com/repos/ThomasHendrickx/aeolus-status/issues?labels=status,check-app&state=open",
     "icon": "https://icons.duckduckgo.com/ip3/api.github.com.ico",
     "slug": "check-app",
-    "status": "up",
-    "uptime": "95.24%",
-    "uptimeDay": "76.01%",
-    "uptimeWeek": "80.41%",
-    "uptimeMonth": "95.05%",
-    "uptimeYear": "95.24%",
-    "time": 332,
-    "timeDay": 356,
+    "status": "down",
+    "uptime": "95.16%",
+    "uptimeDay": "77.49%",
+    "uptimeWeek": "80.03%",
+    "uptimeMonth": "94.97%",
+    "uptimeYear": "95.16%",
+    "time": 333,
+    "timeDay": 358,
     "timeWeek": 368,
     "timeMonth": 337,
-    "timeYear": 332,
+    "timeYear": 333,
     "dailyMinutesDown": {
       "2026-11-18": 4,
       "2026-11-19": 60,
@@ -413,7 +413,7 @@
       "2026-12-17": 563,
       "2026-12-18": 485,
       "2026-12-19": 664,
-      "2026-12-20": 144
+      "2026-12-20": 182
     }
   }
 ]
