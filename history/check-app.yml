@@ -1,7 +1,7 @@
 url: https://api.github.com/repos/ThomasHendrickx/aeolus-status/issues?labels=status,check-app&state=open
 status: down
 code: 200
-responseTime: 419
-lastUpdated: 2026-12-24T03:00:56.055Z
+responseTime: 430
+lastUpdated: 2026-12-25T02:54:45.603Z
 startTime: 2026-11-18T01:57:54.451Z
 generator: Upptime <https://github.com/upptime/upptime>
