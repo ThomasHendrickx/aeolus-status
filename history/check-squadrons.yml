@@ -1,7 +1,7 @@
 url: https://api.github.com/repos/ThomasHendrickx/aeolus-status/issues?labels=status,check-squadrons&state=open
 status: up
 code: 200
-responseTime: 343
-lastUpdated: 2026-12-27T02:16:11.051Z
+responseTime: 336
+lastUpdated: 2026-12-28T02:40:23.957Z
 startTime: 2026-11-18T01:57:37.951Z
 generator: Upptime <https://github.com/upptime/upptime>
